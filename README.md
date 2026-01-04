@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Elysian Estates Luxury Frontend
 
-## Getting Started
+This project is a high-end luxury real estate website built with Next.js 16, React 19, and Tailwind CSS v4. It features a complete **Client Branding Swap System** allowing for instant reconfiguration of the entire site's branding (logos, colors, fonts, content).
 
-First, run the development server:
+## Prerequisites
 
+- **Node.js**: Version 20 or higher is recommended (Project uses Next.js 16).
+- **npm**: Standard installation.
+
+## Quick Start
+
+1. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+2. **Run Development Server**
+   ```bash
+   npm run dev
+   ```
+   Access the site at `http://localhost:3000`.
+
+3. **Build for Production**
+   ```bash
+   npm run build
+   npm run start
+   ```
+
+## Key Features
+
+- **Branding Swap System**: 
+  - Toggle between **Elysian Estates** and **Vanguard Residences** using the floating settings icon.
+  - Automatically updates CSS variables, fonts, and content.
+- **Dual Theme Support**: 
+  - Seamless Dark/Light mode integration with brand-aware colors.
+- **Tech Stack**:
+  - Next.js 16 (App Router)
+  - React 19
+  - Tailwind CSS v4
+  - Framer Motion (Animations)
+  - Lucide React (Icons)
+
+## Troubleshooting Port Conflicts
+
+If you see `EADDRINUSE` errors, it means the default port (3000) is busy. 
+
+### 1. Automatic Fallback
+The standard `npm run dev` command is configured to **automatically** try the next available port (e.g., 3001, 3002) if 3000 is taken. Just run:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Manual Port Selection
+If you need to force a specific port (e.g., 4000), use the custom script added to `package.json`:
+```bash
+npm run dev:custom 4000
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Ultimate Fix for Port/Lock Issues (Windows)
+If processes get stuck or you see "Unable to acquire lock", run the maintenance script:
+```bash
+npm run fix
+```
+This script kills all zombie Node processes and clears the `.next` cache for a fresh start.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## CMS-Ready Architecture
 
-## Learn More
+The project has been refactored for professional Headless CMS integration:
+- **TypeScript Models**: Centralized in `src/types/cms.ts`.
+- **Mock Content Layer**: Located in `src/lib/content.ts` (simulating API responses).
+- **Decoupled Components**: All sections (`Hero`, `About`, etc.) now consume data via props, making them agnostic to the data source.
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app`: Page routes and layouts.
+- `src/components`: Reusable UI components and page sections.
+- `src/context`: React Context providers (`BrandContext`, `ThemeContext`).
+- `src/data`: Brand configuration data (`brands.ts`).
+- `src/types`: TypeScript interfaces.
